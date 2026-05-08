@@ -1,0 +1,7 @@
+name: Fix TIBCO Hawk Status
+  hosts: all
+  tasks:
+    - name: Restarting Hawk Agent Service
+      ansible.windows.win_service:
+        name: "TIBCO Hawk Agent (TIBCO_DOMAIN_CORP_AMARELO)" # Pegue o nome exato no services.msc
+        state: restarted
